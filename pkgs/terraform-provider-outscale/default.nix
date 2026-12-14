@@ -1,20 +1,23 @@
 {
   lib,
-  buildGo126Module,
+  buildGo127Module,
   fetchFromGitHub,
 }:
-buildGo126Module rec {
+buildGo127Module rec {
   pname = "terraform-provider-outscale";
-  version = "1.8.1";
+  version = "1.9.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "outscale";
     repo = "terraform-provider-outscale";
     rev = "v${version}";
-    hash = "sha256-PfHpIWwSp/8lOQ6hKmypoSkAzPMSEFGmORJUckORQqk=";
+    hash = "sha256-J+nTSvrN+GUAM0RUDXwu0j+eH2hDAL0wM4c9PNJenUA=";
   };
 
-  vendorHash = "sha256-RNSo5NIKdqIjsqe9U/TD+OD/GYixhhdXLPc5Z3z2JWQ";
+  vendorHash = "sha256-PlR6ZEqjCLH9IFk9wm/UqUIp+RwcqHs17ugLzeVuce0=";
+  subPackages = ["."];
 
   env.CGO_ENABLED = 0;
 
