@@ -1,0 +1,67 @@
+name: Update package
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        type: string
+        description: 'Name of the package(s) to update'
+        required: false
+  schedule:
+    - cron: '0 2 * * 1'
+      timezone: 'Europe/Paris'
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      names: ${{ steps.make-matrix.outputs.names }}
+    steps:
+      - id: make-matrix
+        env:
+          NAMES_INPUT: ${{ inputs.names || 'octl,terraform-provider-outscale' }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
+
+          names = [name.strip() for name in os.environ["NAMES_INPUT"].split(",")]
+          names = [name for name in names if name]
+          if not names:
+              raise SystemExit("Provide at least one name")
+          print("names=" + json.dumps(names))
+          PY
+
+  package-update:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.prepare.outputs.names) }}
+    permissions:
+      contents: write
+
+    steps:
+      - name: "⬇️ Checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: '⬇️ Install Nix'
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: '⬆️ Update ${{ matrix.name }}'
+        run: >-
+          nix run github:Mic92/nix-update -- ${{ matrix.name }} --flake
+
+      - name: '🚀 Push Update PR'
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          commit-message: "🔖 release: ${{ matrix.name }}"
+          body: |
+            Automatic upgarde of ${{ matrix.name }}.
+          title: "🚀 Release ${{ matrix.name }}"
+          labels: "kind/feature"
+          sign-commits: true
