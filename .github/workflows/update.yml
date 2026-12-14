@@ -20,7 +20,7 @@ jobs:
     steps:
       - id: make-matrix
         env:
-          NAMES_INPUT: ${{ inputs.names || 'octl,terraform-provider-outscale' }}
+          NAMES_INPUT: ${{ inputs.names || 'octl,terraform-provider-outscale,packer-plugin-outscale,vault-plugin-secrets-outscale' }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
