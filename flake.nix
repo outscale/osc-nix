@@ -2,7 +2,7 @@
   description = "flake for distribution Outscale tools for nix";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     flake-utils.url = "github:numtide/flake-utils";
 
@@ -29,20 +29,23 @@
       };
 
       terraform-with-outscale = pkgs.terraform.withPlugins (p: [p.outscale_outscale]);
+      packer-with-outscale = pkgs.packer.withPlugins (_: [pkgs.packerPlugins.outscale]);
     in {
       formatter = pkgs.alejandra;
 
       packages = {
         terraform-provider-outscale = pkgs.terraform-providers.outscale_outscale;
+        vault-plugin-secrets-outscale = pkgs.openbaoPlugins.secrets-outscale;
+        packer-plugin-outscale = pkgs.packerPlugins.outscale;
         oks-cli = pkgs.oks-cli;
         octl = pkgs.octl;
       };
 
       devShells.default = pkgs.mkShell {
-        packages = [terraform-with-outscale pkgs.octl];
+        packages = [terraform-with-outscale packer-with-outscale pkgs.octl];
 
         shellHook = ''
-          echo "Available tools: terraform (with outscale provider), octl"
+          echo "Available tools: terraform (with outscale provider), packer (with outscale plugin), octl"
         '';
       };
     });

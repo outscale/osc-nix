@@ -29,7 +29,7 @@
 
 Key features:
 - Overlay for seamless integration into your NixOS or home-manager configuration
-- Dev shell with Terraform (Outscale provider) and `octl` ready to use
+- Dev shell with Terraform (Outscale provider), Packer (Outscale plugin) and `octl` ready to use
 
 ---
 
@@ -40,6 +40,8 @@ Key features:
 | `octl` | Modern CLI for Outscale |
 | `oks-cli` | Deploy and manage Kubernetes clusters on OUTSCALE |
 | `terraform-provider-outscale` | Terraform provider for managing OUTSCALE resources |
+| `packer-plugin-outscale` | Packer plugin for Outscale OMI Builder |
+| `vault-plugin-secrets-outscale` | HashiCorp Vault Secrets Plugin for Outscale |
 
 ---
 
@@ -87,7 +89,7 @@ nix profile list
 
 #### Dev shell (all tools)
 
-Terraform with Outscale provider + `octl` in a single shell.
+Terraform with Outscale provider, Packer with Outscale plugin + `octl` in a single shell.
 
 ```bash
 nix develop github:outscale/osc-nix
@@ -109,7 +111,7 @@ nix develop github:outscale/osc-nix
       overlays = [ outscale.overlays.outscale ];
     };
   in {
-    # pkgs.octl, pkgs.oks-cli, pkgs.terraform-providers.outscale_outscale
+    # pkgs.octl, pkgs.oks-cli, pkgs.terraform-providers.outscale_outscale, pkgs.packerPlugins.outscale
   };
 }
 ```
@@ -141,7 +143,7 @@ Built packages land in `./result`.
 nix-shell
 ```
 
-This is equivalent to `nix develop` — gives you terraform (with Outscale provider) and `octl`.
+This is equivalent to `nix develop` — gives you terraform (with Outscale provider), packer (with Outscale plugin) and `octl`.
 
 #### Install with nix-env
 
