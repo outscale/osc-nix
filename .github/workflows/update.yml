@@ -65,3 +65,4 @@ jobs:
           title: "🚀 Release ${{ matrix.name }}"
           labels: "kind/feature"
           sign-commits: true
+          branch: "release/${{ matrix.name }}"
