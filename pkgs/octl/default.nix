@@ -7,7 +7,7 @@
 }:
 buildGo127Module rec {
   pname = "octl";
-  version = "0.0.37";
+  version = "0.0.38";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ buildGo127Module rec {
     owner = "outscale";
     repo = "octl";
     rev = "v${version}";
-    hash = "sha256-JKC7QA6M1X8SlEhuUQW/HO0dL6t/qRHZaln8ZX7wwNU=";
+    hash = "sha256-NJGJjWFpuWCRnrUFDOcSMNrTFn1ktZFNZbIE+HxCPXU=";
   };
 
-  vendorHash = "sha256-Q7BMmGVlDeBrlTwSpuuXlJw1sfIvhNKkq4rtp9WhUUw=";
+  vendorHash = "sha256-kxgCj3FRr4bElH/aYkoKG2lxz3UhgudaVnkRWyh8oM0=";
 
   checkFlags = let
     # Tests that either network connection and/or OUTSCALE credentials
