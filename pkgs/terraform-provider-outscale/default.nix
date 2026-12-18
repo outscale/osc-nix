@@ -5,7 +5,7 @@
 }:
 buildGo127Module rec {
   pname = "terraform-provider-outscale";
-  version = "1.9.0";
+  version = "1.10.0";
 
   __structuredAttrs = true;
 
@@ -13,10 +13,10 @@ buildGo127Module rec {
     owner = "outscale";
     repo = "terraform-provider-outscale";
     rev = "v${version}";
-    hash = "sha256-J+nTSvrN+GUAM0RUDXwu0j+eH2hDAL0wM4c9PNJenUA=";
+    hash = "sha256-eRKcerk1xzTvCo1vlO0xZpbTMWhuTO2ziqy4wh5wlFM=";
   };
 
-  vendorHash = "sha256-PlR6ZEqjCLH9IFk9wm/UqUIp+RwcqHs17ugLzeVuce0=";
+  vendorHash = "sha256-U+AHf1BBjYU9MSr2JvODI6uUmAM0/lxJVfbOHe5Edd4=";
   subPackages = ["."];
 
   env.CGO_ENABLED = 0;
