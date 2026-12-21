@@ -42,6 +42,7 @@ jobs:
         name: ${{ fromJSON(needs.prepare.outputs.names) }}
     permissions:
       contents: write
+      pull-requests: write
 
     steps:
       - name: "⬇️ Checkout"
